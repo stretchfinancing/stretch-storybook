@@ -1,0 +1,24 @@
+name: Map check
+
+# MAP.md is navigation for people and agents. This keeps every backticked path
+# in it pointing at a file that exists. No secrets, no deploy.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  map-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.10"
+      - name: Every path in MAP.md exists
+        run: python scripts/map_check.py
